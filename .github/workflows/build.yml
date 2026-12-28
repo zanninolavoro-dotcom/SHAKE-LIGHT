@@ -1,43 +1,40 @@
-
 name: Build SHAKE-LIGHT APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Scarica il progetto
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Installa Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Installa Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          packages: ''
+          gradle-version: '8.9'
 
-      - name: Accetta licenze SDK
-        run: yes | sdkmanager --licenses
+      - name: Installa Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+      - name: Accetta licenze Android SDK
+        run: yes | sdkmanager --licenses || true
 
-      - name: Upload APK
+      - name: Compila SHAKE-LIGHT
+        run: gradle assembleDebug
+
+      - name: Salva APK
         uses: actions/upload-artifact@v4
         with:
           name: SHAKE-LIGHT-APK
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          
