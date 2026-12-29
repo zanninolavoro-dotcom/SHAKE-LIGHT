@@ -21,19 +21,15 @@ jobs:
 
       - name: Installa Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Accetta licenze Android SDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager --list_installed
+        with:
+          packages: 'platform-tools'
 
       - name: Installa componenti Android
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Compila SHAKE-LIGHT
-        run: |
-          gradle assembleDebug
+        run: gradle assembleDebug
 
       - name: Salva APK
         uses: actions/upload-artifact@v4
