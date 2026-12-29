@@ -33,11 +33,8 @@ jobs:
         run: |
           echo "Controllo percorso:"
           ls -la app/src/main/
-          echo "Contenuto Manifest:"
-          cat -n app/src/main/AndroidManifest.xml
           echo "Controllo XML:"
-          xmllint --noout app/src/main/AndroidManifest.xml
-
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('MANIFEST XML OK')"
       - name: Compila SHAKE-LIGHT
         run: gradle assembleDebug --stacktrace --info
 
